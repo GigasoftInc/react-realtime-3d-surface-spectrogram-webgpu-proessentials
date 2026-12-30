@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Real-Time 3D Surface Chart, 3D Spectrogram and Ripple Tank - ProEssentials</title>
+<meta name="description" content="This React 3D surface chart redraws up to a million points in every picture. Its sources are a ripple tank, a 3D spectrogram, a terrain and your webcam.">
+<link rel="icon" href="./favicon.ico">
+</head>
+<body>
+<div id="root"></div>
+<article id="how">
+  <h2>A 3D surface that changes all the time</h2>
+  <p>
+    This page draws a 3D surface with 590,000 points, and all of them get a new height in every picture. The chart at the top right shows the same surface from above, and the chart below it shows the heights along the line. You can choose between four sources: water, sound, a terrain and your webcam.
+  </p>
+  <h2>Water in a ripple tank</h2>
+  <ul>
+    <li><b>Two sources</b> send out circular waves. Where two crests meet, the water rises higher, and where a crest meets a trough, it stays calm. This is called interference.</li>
+    <li><b>Double slit</b> sends a straight wave through two gaps in a wall. The same pattern appears behind them, as in the famous experiment with light.</li>
+    <li><b>Lens</b> has a circle of shallow water in which the waves are slower. They bend there and meet in a focus behind the circle.</li>
+    <li><b>Island</b> throws the waves back at its front side. The other waves bend around it, so the calm water behind it becomes narrower with the distance.</li>
+    <li><b>Open water</b> starts with rain only. You can make your own waves with a click on the map, or draw through the water with the mouse.</li>
+  </ul>
+  <p>
+    You can change the wavelength while the waves run. The movement of the water is calculated with the wave equation, and the edges of the tank absorb the waves as a beach does.
+  </p>
+  <h2>A 3D spectrogram for your sound</h2>
+  <p>
+    The sound source shows a song, your microphone or your own sound file as a landscape. Low tones are on the left and high tones are on the right. The front edge is the present moment, and the sound of the last 12 seconds moves away behind it. The button "Hear it" plays the song or your file in step with the picture. If you whistle, sing or tap on a glass, you can see the overtones.
+  </p>
+  <h2>Terrain and webcam</h2>
+  <p>
+    The terrain is a flight over mountains that never ends. It adds 60 new rows a second, and you can raise this to 250. The webcam turns its picture into a relief in which the bright places are high.
+  </p>
+  <p>Your sound and your pictures stay on your computer. The browser only measures them, and nothing is recorded or sent.</p>
+  <h2>Controls</h2>
+  <ul>
+    <li>Drag the surface to turn it, and use the mouse wheel to zoom. Hold the shift key while you drag to move it. A double click makes the surface turn by itself.</li>
+    <li>Click on the map to move the line. The chart below the map then shows the heights along the new line.</li>
+    <li>Right-click a chart to export it as a picture or to print it.</li>
+  </ul>
+  <h2>How React is used</h2>
+  <p>
+    The page has three charts made with <code>proessentials-react</code>, and all three show the same heights. The heights are written straight into the memory of the chart and drawn with WebGPU, so React only has to update a few numbers twice a second. The water is calculated in a web worker.
+  </p>
+  <p>
+    <a href="https://gigasoft.com/react-chart-library">React chart library</a>,
+    <a href="https://www.npmjs.com/package/proessentials-react">npm install proessentials-react</a>,
+    <a href="https://gigasoft.com/react-3d-surface-chart-live-demo/">a React 3D surface chart with your own picture</a>,
+    <a href="https://gigasoft.com/react-realtime-heatmap-live-demo/">a flat spectrogram with notes and levels</a>,
+    <a href="https://gigasoft.com/license">free for commercial use under USD 250,000 annual revenue</a>
+  </p>
+  <p>The song is called "Nobody Renders Like We Do" and was made by Gigasoft.</p>
+</article>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

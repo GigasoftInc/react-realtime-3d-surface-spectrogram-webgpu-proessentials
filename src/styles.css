@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  --page: #0b0e11;
+  --chart: #000;
+  --text: #dce2e8;
+  --quiet: #9aa7b4;
+  --link: #6db3ff;
+  --alert: #ffb4a8;
+  --accent: #409cff;
+  --button: #11161b;
+  --border: #33414e;
+  --pressed: #17395e;
+  --mark: #fff;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #eef1f4;
+  --chart: #fff;
+  --text: #1c2630;
+  --quiet: #51606e;
+  --link: #0b5cad;
+  --alert: #b3261e;
+  --accent: #1a6fd0;
+  --button: #fff;
+  --border: #b9c4cf;
+  --pressed: #cfe3fa;
+  --mark: #d6006c;
+}
+
+/* A swipe in a chart does not go back to the page before. */
+html { overscroll-behavior-x: none; }
+body { margin: 0; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 600px;
+  padding: 10px 14px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+h1 { margin: 0; font-size: 21px; }
+header p { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
+[role="group"] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+a { color: var(--link); }
+.speed { margin: 0; color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums; }
+.speed b { color: var(--text); }
+.notice { margin: auto; padding: 20px; color: var(--quiet); text-align: center; }
+[role="alert"] { margin: 0; color: var(--alert); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.controls label { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 90px; margin: 0; accent-color: var(--accent); }
+input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+button, .button, select {
+  position: relative;
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--button);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+select { padding: 3px 6px; }
+button:hover, .button:hover { border-color: var(--accent); }
+button[aria-pressed="true"], .button[aria-current="true"] { border-color: var(--accent); background: var(--pressed); }
+:focus-visible, .button:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.viewer {
+  display: grid;
+  flex: 1;
+  grid-template: "surface above" minmax(0, 1.5fr) "surface section" minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 1fr);
+  gap: 4px;
+  min-height: 0;
+}
+figure { position: relative; min-width: 0; min-height: 0; overflow: hidden; margin: 0; background: var(--chart); }
+figcaption { position: absolute; z-index: 1; top: 4px; left: 64px; padding: 0 6px; border-radius: 4px; background: color-mix(in srgb, var(--chart) 70%, transparent); font-weight: 600; pointer-events: none; }
+.surface { grid-area: surface; touch-action: none; }
+.above { grid-area: above; touch-action: none; }
+.section { grid-area: section; }
+.chart { height: 100%; }
+.chart .pe-control canvas:focus { outline: none; }
+/* The dialogs of the charts have dark text, so they need the light colors of the browser. */
+dialog { color-scheme: light; }
+
+.map { position: relative; height: 100%; }
+.map svg { position: absolute; cursor: pointer; touch-action: none; }
+.map rect { fill: transparent; }
+.map polyline, .map line { fill: none; stroke: var(--mark); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map polyline { stroke-opacity: 0.6; }
+
+article { box-sizing: border-box; max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; font-size: 15px; }
+article h2 { margin: 28px 0 6px; font-size: 19px; }
+article p, article ul { margin: 0 0 10px; }
+article ul { padding-left: 22px; }
+
+@media screen and (max-width: 900px) {
+  main { padding: 8px; }
+  .viewer { grid-template: "surface surface" minmax(0, 1.6fr) "above section" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Phones: everything on one screen, so a finger never has to scroll across a chart. */
+@media screen and (max-width: 600px), screen and (max-height: 500px) {
+  html, body { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+  main { min-height: 0; gap: 4px; padding: 5px 6px; font-size: 12px; }
+  h1 { font-size: 15px; }
+  header, header p { gap: 2px 10px; }
+  header p a:last-child, article { display: none; }
+  .controls { gap: 4px 10px; }
+  .controls input[type="range"] { width: 64px; }
+  [role="group"] { gap: 4px; }
+  button, .button, select { padding: 1px 7px; }
+  figcaption { top: 1px; left: 44px; font-size: 11px; }
+  .speed { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+  .viewer { grid-template: "surface" minmax(0, 1.2fr) "above" minmax(0, 1fr) / minmax(0, 1fr); gap: 3px; }
+  .section { display: none; }
+}
+/* On its side: the surface on the left, the map on the right. */
+@media screen and (max-height: 500px) {
+  .viewer { grid-template: "surface above" minmax(0, 1fr) / minmax(0, 1.4fr) minmax(0, 1fr); }
+}
+
+@media print {
+  :root { background: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  article { display: none; }
+  main { background: var(--page); width: var(--print-width); height: var(--print-height); min-height: 0; zoom: var(--print-zoom); overflow: hidden; }
+}
