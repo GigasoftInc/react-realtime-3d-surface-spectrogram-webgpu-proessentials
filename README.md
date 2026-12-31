@@ -20,6 +20,7 @@ The charts are drawn by the C++ engine of ProEssentials on WebGPU.
 
 - [React chart library](https://gigasoft.com/react-chart-library), what the library does
 - [proessentials-react on npm](https://www.npmjs.com/package/proessentials-react)
+- [React 3D animation of DNA repair](https://github.com/GigasoftInc/react-3d-animation-molecular-modeling-visualization-dna-repair-proessentials), a molecular model with four enzymes at work
 - [28 React chart examples](https://github.com/GigasoftInc/react-chart-examples-typescript-proessentials), one file each: line, bar, pie, contour, real-time, 3D
 - [React 3D surface chart](https://github.com/GigasoftInc/react-3d-surface-chart-webgpu-proessentials), 1.8 million points on WebGPU, or your own picture
 - [React real-time heatmap](https://github.com/GigasoftInc/react-realtime-heatmap-spectrogram-proessentials), a flat spectrogram with notes, levels and zoom
